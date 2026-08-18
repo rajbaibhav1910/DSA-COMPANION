@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Companion — Learn Data Structures & Algorithms from Scratch</title>
+    <meta name="description" content="A beginner-friendly DSA learning platform with LeetCode & CodeChef problems, thinking logic, multi-language solutions, and daily study plans.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <nav class="sidebar glass-panel" id="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <h2>DSA Companion</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li data-target="fundamentals"><i class="fa-solid fa-graduation-cap"></i> Fundamentals</li>
+                <li data-target="problems"><i class="fa-solid fa-code"></i> Problem Bank</li>
+                <li data-target="patterns"><i class="fa-solid fa-shapes"></i> Patterns</li>
+                <li data-target="solver"><i class="fa-solid fa-laptop-code"></i> Problem Solver</li>
+                <li data-target="mistakes"><i class="fa-solid fa-book-journal-whills"></i> Mistake Notebook</li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="streak-mini">
+                    <i class="fa-solid fa-fire pulse"></i>
+                    <span>Streak: <span class="streak-count" id="sidebar-streak">0</span> days</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+
+            <!-- ==================== DASHBOARD ==================== -->
+            <section id="dashboard" class="view active">
+                <header class="view-header">
+                    <h1>Welcome Back, Engineer 👋</h1>
+                    <p>Consistency is the key to mastery. Let's keep going!</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass-card streak">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <h3>Current Streak</h3>
+                        <p class="stat-value" id="streak-value">0 days</p>
+                    </div>
+                    <div class="stat-card glass-card problems">
+                        <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+                        <h3>Problems Solved</h3>
+                        <p class="stat-value" id="problems-solved">0</p>
+                    </div>
+                    <div class="stat-card glass-card logic">
+                        <div class="stat-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                        <h3>Topics Studied</h3>
+                        <p class="stat-value" id="topics-studied">0</p>
+                    </div>
+                    <div class="stat-card glass-card dsa">
+                        <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>Patterns Learned</h3>
+                        <p class="stat-value" id="patterns-learned">0</p>
+                    </div>
+                </div>
+
+                <div class="daily-plan-section">
+                    <div class="daily-plan glass-card">
+                        <h2><i class="fa-solid fa-clipboard-list"></i> Today's Study Plan</h2>
+                        <ul class="task-list" id="daily-tasks">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                    <div class="quick-actions glass-card">
+                        <h2><i class="fa-solid fa-bolt"></i> Quick Actions</h2>
+                        <div class="quick-actions-grid">
+                            <button class="quick-action-btn" data-action="fundamentals"><i class="fa-solid fa-graduation-cap"></i> Learn a Topic</button>
+                            <button class="quick-action-btn" data-action="problems"><i class="fa-solid fa-code"></i> Solve a Problem</button>
+                            <button class="quick-action-btn" data-action="patterns"><i class="fa-solid fa-shapes"></i> Study Patterns</button>
+                            <button class="quick-action-btn" data-action="solver"><i class="fa-solid fa-laptop-code"></i> Practice Framework</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quote-banner" id="quote-banner">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p id="daily-quote">The only way to learn DSA is to practice it every single day.</p>
+                </div>
+            </section>
+
+            <!-- ==================== FUNDAMENTALS ==================== -->
+            <section id="fundamentals" class="view">
+                <div id="fundamentals-list">
+                    <header class="view-header">
+                        <h1>DSA Fundamentals 📚</h1>
+                        <p>Learn the building blocks — explained simply so anyone can understand.</p>
+                    </header>
+                    <div class="fundamentals-grid" id="fundamentals-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div id="fundamental-detail-view" class="fundamental-detail">
+                    <!-- Populated by JS when a topic is clicked -->
+                </div>
+            </section>
+
+            <!-- ==================== PROBLEM BANK ==================== -->
+            <section id="problems" class="view">
+                <header class="view-header">
+                    <h1>Problem Bank 💡</h1>
+                    <p>LeetCode & CodeChef problems with beginner-friendly thinking logic and code in 4 languages.</p>
+                </header>
+
+                <div class="search-filter-bar">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="problem-search" placeholder="Search problems by name, topic, or number...">
+                    </div>
+                    <select class="filter-select" id="filter-topic">
+                        <option value="all">All Topics</option>
+                        <option value="arrays">Arrays</option>
+                        <option value="strings">Strings</option>
+                        <option value="linked-list">Linked Lists</option>
+                        <option value="stack-queue">Stack & Queue</option>
+                        <option value="hash-map">Hash Map</option>
+                        <option value="trees">Trees</option>
+                        <option value="sorting-searching">Sorting & Searching</option>
+                        <option value="dynamic-programming">Dynamic Programming</option>
+                        <option value="two-pointers">Two Pointers</option>
+                        <option value="sliding-window">Sliding Window</option>
+                    </select>
+                    <select class="filter-select" id="filter-difficulty">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <select class="filter-select" id="filter-platform">
+                        <option value="all">All Platforms</option>
+                        <option value="leetcode">LeetCode</option>
+                        <option value="codechef">CodeChef</option>
+                    </select>
+                </div>
+
+                <p class="problems-count" id="problems-count"></p>
+
+                <div class="problems-list" id="problems-list">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- ==================== PATTERN LIBRARY ==================== -->
+            <section id="patterns" class="view">
+                <div id="patterns-list">
+                    <header class="view-header">
+                        <h1>Pattern Library 🧩</h1>
+                        <p>Problem → Pattern. Don't memorize solutions, recognize patterns!</p>
+                    </header>
+                    <div class="pattern-grid" id="pattern-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div id="pattern-detail-view" class="pattern-detail">
+                    <!-- Populated by JS when a pattern is clicked -->
+                </div>
+            </section>
+
+            <!-- ==================== PROBLEM SOLVER ==================== -->
+            <section id="solver" class="view">
+                <header class="view-header">
+                    <h1>Problem Solving Framework 🔧</h1>
+                    <p>Don't jump to code. Think first. Follow this step-by-step framework.</p>
+                </header>
+
+                <div class="solver-layout">
+                    <!-- Left: Problem Input -->
+                    <div class="problem-area glass-card">
+                        <h2>Work Through a Problem</h2>
+                        <textarea id="problem-description" placeholder="Paste the problem description here... (e.g. 'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.')"></textarea>
+
+                        <div class="framework-steps mt-2">
+                            <div class="step active" id="step-understand">
+                                <h3>Step 1: Understand — What are Inputs & Outputs?</h3>
+                                <textarea placeholder="What is the input? (e.g., an array of numbers)&#10;What is the output? (e.g., indices of two numbers)&#10;Any constraints? (e.g., exactly one solution exists)"></textarea>
+                                <button class="btn primary-btn next-step-btn mt-1" data-next="step-example"><i class="fa-solid fa-arrow-right"></i> Next: Manual Examples</button>
+                            </div>
+                            <div class="step" id="step-example">
+                                <h3>Step 2: Trace — Work a Small Example by Hand</h3>
+                                <textarea placeholder="Take a small example and solve it manually on paper.&#10;e.g., nums = [2, 7, 11], target = 9&#10;→ 2 + 7 = 9, so answer is [0, 1]"></textarea>
+                                <button class="btn primary-btn next-step-btn mt-1" data-next="step-bruteforce"><i class="fa-solid fa-arrow-right"></i> Next: Brute Force</button>
+                            </div>
+                            <div class="step" id="step-bruteforce">
+                                <h3>Step 3: Brute Force — Simplest Possible Solution</h3>
+                                <textarea placeholder="What is the most straightforward way to solve this, even if slow?&#10;e.g., Check every pair of numbers → O(n²)"></textarea>
+                                <button class="btn primary-btn next-step-btn mt-1" data-next="step-optimize"><i class="fa-solid fa-arrow-right"></i> Next: Optimize</button>
+                            </div>
+                            <div class="step" id="step-optimize">
+                                <h3>Step 4: Optimize — Identify the Pattern</h3>
+                                <textarea placeholder="How can we reduce repeated work?&#10;What DSA pattern fits? (e.g., HashMap for O(1) lookup)&#10;What's the key insight?"></textarea>
+                                <button class="btn primary-btn next-step-btn mt-1" data-next="step-pseudo"><i class="fa-solid fa-arrow-right"></i> Next: Pseudocode</button>
+                            </div>
+                            <div class="step" id="step-pseudo">
+                                <h3>Step 5: Pseudocode — Write the Algorithm in Plain English</h3>
+                                <textarea placeholder="1. Create an empty HashMap&#10;2. For each number in the array:&#10;   a. Calculate complement = target - number&#10;   b. If complement is in HashMap, return both indices&#10;   c. Otherwise, add number and its index to HashMap"></textarea>
+                                <button class="btn primary-btn next-step-btn mt-1" data-next="step-code"><i class="fa-solid fa-arrow-right"></i> Next: Code It!</button>
+                            </div>
+                            <div class="step" id="step-code">
+                                <h3>Step 6: Code & Analyze Complexity</h3>
+                                <textarea class="code-font" placeholder="// Write your code here in any language"></textarea>
+                                <input type="text" placeholder="Time Complexity? (e.g., O(n))" class="mt-1">
+                                <input type="text" placeholder="Space Complexity? (e.g., O(n))" class="mt-1">
+                                <button class="btn success-btn mt-1" id="mark-complete-btn"><i class="fa-solid fa-check"></i> Mark as Completed</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: AI Coach Hints -->
+                    <div class="coach-area glass-card">
+                        <div class="coach-header">
+                            <i class="fa-solid fa-robot"></i>
+                            <h3>AI Coach</h3>
+                        </div>
+                        <p class="coach-message">I'm here to guide you. If you get stuck, reveal hints one at a time. Try to solve it yourself first! 💪</p>
+
+                        <div class="hints-list" id="hints-list">
+                            <div class="hint hidden" id="hint-1"><strong>Hint 1 — Direction:</strong> Think about what data structure would help you search quickly.</div>
+                            <div class="hint hidden" id="hint-2"><strong>Hint 2 — Observation:</strong> For each element, you know what the other number should be (target - current).</div>
+                            <div class="hint hidden" id="hint-3"><strong>Hint 3 — Pattern:</strong> This is a classic HashMap / Hash Table problem!</div>
+                            <div class="hint hidden" id="hint-4"><strong>Hint 4 — Algorithm:</strong> Store each number and its index in a map. For each new number, check if the complement exists.</div>
+                        </div>
+
+                        <button class="btn danger-btn w-100 mt-2" id="reveal-hint-btn"><i class="fa-solid fa-lightbulb"></i> I'm stuck, give me a hint</button>
+                        <button class="btn secondary-btn w-100 mt-1" id="reset-hints-btn"><i class="fa-solid fa-rotate-left"></i> Reset Hints</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MISTAKE NOTEBOOK ==================== -->
+            <section id="mistakes" class="view">
+                <header class="view-header">
+                    <h1>Mistake Notebook 📓</h1>
+                    <p>Learn from your failures. Every mistake is a stepping stone to mastery.</p>
+                </header>
+
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem;">Log a New Mistake</h3>
+                    <div class="mistake-form">
+                        <select id="mistake-type">
+                            <option value="logic">Logic Mistake</option>
+                            <option value="coding">Coding / Syntax</option>
+                            <option value="pattern">Wrong Pattern</option>
+                            <option value="edge">Edge Case Missed</option>
+                        </select>
+                        <input type="text" id="mistake-desc" placeholder="What did you do wrong? What should you remember?">
+                        <button class="btn primary-btn" id="add-mistake-btn"><i class="fa-solid fa-plus"></i> Log</button>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-2">
+                    <div class="mistakes-list">
+                        <h3>Recent Mistakes</h3>
+                        <ul class="mistakes-ul" id="mistakes-ul">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
